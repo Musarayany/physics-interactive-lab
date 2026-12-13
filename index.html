@@ -775,6 +775,103 @@ body.lab-cinematic-active #view-sim.professor-mode #sim-canvas-wrap{height:min(8
 
 </style>
 <script src="./analytics-config.js"></script>
+<style id="clean-lab-css">
+/* CLEAN_LAB_V1 — calm, full-screen lab bench: one top bar, one big stage, one tabbed side panel */
+body.lab-cinematic-active > header,
+body.lab-cinematic-active > footer{display:none!important}
+body.lab-cinematic-active > main{max-width:none!important;padding:0!important;margin:0!important}
+body.lab-cinematic-active{overflow:hidden}
+html body #view-sim{display:flex!important;flex-direction:column!important;height:100vh;height:100dvh;padding:0!important;margin:0!important;animation:none}
+html body #view-sim.hidden{display:none!important}
+html body #view-sim #lab-topbar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:rgba(9,14,26,.96);border-bottom:1px solid #1c2540;flex:none;position:relative;z-index:5}
+#view-sim .lab-back{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:10px;border:1px solid #26314f;background:#0f172a;color:#cbd5e1;font-size:13px;font-weight:700;white-space:nowrap}
+#view-sim .lab-back:hover{border-color:#fbbf24;color:#fbbf24}
+#view-sim .lab-titlebox{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#view-sim .lab-icon{font-size:24px;line-height:1;flex:none}
+#view-sim #sim-title{font-size:17px;font-weight:900;margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f1f5f9}
+#view-sim .lab-subline{display:flex;gap:8px;font-size:11px;color:#8193ad;white-space:nowrap;overflow:hidden;line-height:1.4}
+#view-sim .lab-cat{color:#22d3ee;font-weight:800;flex:none}
+#view-sim .lab-desc{overflow:hidden;text-overflow:ellipsis}
+#view-sim .lab-actions{display:flex;gap:6px;flex:none}
+#view-sim .lab-act{height:38px;padding:0 12px;border-radius:10px;border:1px solid #26314f;background:#111a2e;color:#e2e8f0;font-weight:700;font-size:13px;white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s}
+#view-sim .lab-act:hover{border-color:#fbbf24}
+#view-sim .lab-act.primary{background:#fbbf24;border-color:#fbbf24;color:#0b1120}
+#view-sim .lab-act.active{border-color:#22d3ee;color:#22d3ee;background:rgba(34,211,238,.10)}
+
+html body #view-sim #lab-grid{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;display:grid!important;grid-template-columns:minmax(0,1fr) 340px!important;grid-template-rows:minmax(0,1fr)!important;gap:0!important;overflow:hidden!important;margin:0!important;align-items:stretch!important}
+html body #view-sim #sim-stage-wrap{grid-row:1!important;grid-column:1!important;position:relative!important;align-self:stretch!important;height:auto!important;max-height:none!important;top:auto!important;min-width:0!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;margin:0!important;background:radial-gradient(1200px 700px at 50% 30%,#101a30,#060a14)!important;overflow:hidden!important}
+html body #view-sim #sim-stage-card{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #view-sim #sim-stage-card #sim-canvas-wrap{width:var(--lab-w,100%)!important;height:var(--lab-h,100%)!important;position:relative!important;flex:none!important;border-radius:14px!important;overflow:hidden!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;background:#13203a!important;box-shadow:0 0 0 1px rgba(148,163,184,.20),0 30px 80px -40px rgba(0,0,0,.95)!important}
+html body #view-sim #sim-canvas{display:block;width:100%!important;height:100%!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html body #view-sim #sim-stage-card:fullscreen{background:#060a14!important;padding:0!important}
+html body #view-sim #sim-stage-card:fullscreen #sim-canvas-wrap,html body #view-sim #sim-stage-card:-webkit-full-screen #sim-canvas-wrap{width:100vw!important;height:100vh!important;border-radius:0!important}
+
+html body #view-sim #sim-side{grid-row:1!important;grid-column:2!important;position:relative!important;top:auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;max-height:none!important;height:100%!important;overflow:hidden!important;margin:0!important;padding:0!important;background:#0a101e!important;border-inline-start:1px solid #1c2540}
+html body #view-sim #mobile-panel-tabs{display:flex!important;position:static!important;flex:none!important;gap:4px!important;padding:8px!important;margin:0!important;border:0!important;border-bottom:1px solid #1c2540!important;border-radius:0!important;background:transparent!important;overflow-x:auto!important;scrollbar-width:none;box-shadow:none!important}
+html body #view-sim #mobile-panel-tabs::-webkit-scrollbar{display:none}
+html body #view-sim .mobile-panel-btn{flex:1 1 0!important;min-width:0!important;min-height:36px!important;padding:0 4px!important;border-radius:9px!important;border:1px solid transparent!important;background:transparent!important;color:#94a3b8!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important}
+html body #view-sim .mobile-panel-btn.active{background:#16213a!important;border-color:#2b3a5c!important;color:#fbbf24!important}
+html body #view-sim #mobile-panel-dock{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;margin:0!important;border:0!important;background:transparent!important;max-height:none!important;scrollbar-width:thin}
+html body #view-sim #mobile-panel-dock > [data-mobile-panel]{display:none!important}
+html body #view-sim #mobile-panel-dock > [data-mobile-panel].mobile-panel-active{display:block!important}
+#view-sim .lab-card{background:#0e1628!important;border:1px solid #1c2540!important;border-radius:14px!important;padding:14px!important;margin:0 0 10px!important;box-shadow:none!important}
+#view-sim .lab-card-title{font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:8px}
+#view-sim .lab-step-card{border-color:rgba(34,211,238,.35)!important;background:linear-gradient(180deg,rgba(34,211,238,.08),rgba(34,211,238,.02))!important}
+#view-sim .lab-step-card .lab-card-title{color:#67e8f9}
+#view-sim #hint-box .hint-item{font-size:13px;line-height:1.75;color:#e2e8f0;background:none;border:0;padding:0;margin:0}
+#view-sim #hint-box .hint-item:not(:first-child){display:none}
+html body #view-sim.bench-steps #mobile-panel-dock > .lab-step-card.mobile-panel-active{display:none!important}
+#view-sim #hint-box:empty::before{content:'تعامل مع الأجهزة مباشرة داخل المختبر: اسحب، دوّر، واضغط.';font-size:13px;color:#94a3b8}
+
+/* controls: label + value + big touch slider; no paragraphs */
+#view-sim #controls{display:block}
+#view-sim #controls > div + div{margin-top:16px}
+#view-sim #controls .control-help{display:none!important}
+#view-sim #controls label{font-size:13px;color:#cbd5e1}
+#view-sim #controls input[type=range]{width:100%;height:8px;margin-top:6px}
+#view-sim #controls input[type=range]::-webkit-slider-thumb{width:24px;height:24px}
+#view-sim #controls input[type=range]::-moz-range-thumb{width:24px;height:24px}
+#view-sim .choice-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#view-sim .choice-btn{min-height:34px}
+
+#view-sim #readouts > div{padding:7px 0!important}
+#view-sim #equations .katex{font-size:1.05em}
+#view-sim .quiz-head{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+#view-sim .quiz-head-title{font-size:13px;font-weight:800}
+
+/* teacher mode: bench only */
+html body #view-sim.professor-mode #lab-grid{grid-template-columns:minmax(0,1fr)!important}
+html body #view-sim.professor-mode #sim-side{display:none!important}
+html body #view-sim.professor-mode #sim-stage-wrap{max-width:none!important;margin:0!important}
+html body #view-sim.professor-mode #sim-stage-card{padding:0!important}
+html body #view-sim.professor-mode #lab-topbar .lab-subline{display:none}
+
+/* the canvas speaks for itself: no floating HUD, no extra toasts on top of the bench */
+html body #view-sim #cinematic-hud,html body #view-sim #lab-legacy{display:none!important}
+
+@media (max-width:1180px){
+  html body #view-sim #lab-grid{grid-template-columns:minmax(0,1fr) 300px!important}
+  #view-sim .lab-desc{display:none}
+  #view-sim .lab-act{padding:0 9px;font-size:12px}
+}
+@media (max-width:899px){
+  body.lab-cinematic-active{overflow:auto}
+  html body #view-sim #lab-topbar{flex-wrap:wrap;gap:6px 8px;padding:6px 8px}
+  #view-sim .lab-back{height:34px;padding:0 9px;font-size:12px}
+  #view-sim .lab-titlebox{flex:1 1 0}
+  #view-sim #sim-title{font-size:14px}
+  #view-sim .lab-subline{display:none}
+  #view-sim .lab-icon{font-size:20px}
+  #view-sim .lab-actions{width:100%;overflow-x:auto;scrollbar-width:none}
+  #view-sim .lab-actions::-webkit-scrollbar{display:none}
+  #view-sim .lab-act{height:34px;flex:1 0 auto}
+  #view-sim #btn-professor{display:none}
+  html body #view-sim #lab-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,58fr) minmax(0,42fr)!important}
+  html body #view-sim #sim-stage-wrap{padding:6px!important}
+  html body #view-sim #sim-side{grid-row:2!important;grid-column:1!important;border-inline-start:0;border-top:1px solid #1c2540}
+  html body #view-sim #sim-stage-card #sim-canvas-wrap{border-radius:10px!important}
+}
+</style>
 </head>
 <body class="grid-bg">
 
@@ -860,170 +957,111 @@ body.lab-cinematic-active #view-sim.professor-mode #sim-canvas-wrap{height:min(8
 </section>
 
 <section id="view-sim" class="view hidden">
-    <a id="sim-back-link" href="#/" class="text-sm text-slate-400 hover:text-gold mb-4 inline-block">→ كل التجارب</a>
-    <div class="mb-5 flex items-start justify-between gap-4 flex-wrap">
-      <div>
-        <div id="sim-category" class="badge text-cyan border-cyan/30 mb-2"></div>
-        <h1 id="sim-title" class="text-3xl font-black"></h1>
-        <p id="sim-desc" class="text-slate-400 mt-1 max-w-2xl"></p>
-      </div>
-      <div class="flex gap-2">
-        <button id="btn-guide" class="btn px-4 py-2.5 rounded-xl border border-gold/50 bg-panel font-bold text-sm text-gold">📘 دليل التجربة</button>
-        <button id="btn-professor" class="btn px-4 py-2.5 rounded-xl border border-edge bg-panel font-bold text-sm">👨‍🏫 وضع الأستاذ</button>
-        <button id="btn-play" class="btn px-5 py-2.5 rounded-xl bg-gold text-ink font-bold text-sm glow-gold">⏸ إيقاف</button>
-        <button id="btn-reset" class="btn px-5 py-2.5 rounded-xl border border-edge bg-panel font-bold text-sm">↺ إعادة</button>
-        <button id="btn-fullscreen" class="btn px-4 py-2.5 rounded-xl border border-cyan/40 bg-panel font-bold text-sm text-cyan">⛶ ملء الشاشة</button>
-        <button id="btn-report" class="btn px-4 py-2.5 rounded-xl border border-emerald-400/40 bg-panel font-bold text-sm text-emerald-300">📄 تقرير المختبر</button>
-      </div>
-    </div>
-    <div id="experiment-learning-shell" aria-live="polite">
-      <div class="learning-shell-top">
-        <div class="learning-goal-card">
-          <div class="learning-kicker">🎯 ما الذي يجب أن أفهمه من هذه التجربة؟</div>
-          <div id="learning-goal" class="learning-goal-text">—</div>
-        </div>
-        <div class="learning-challenge-card">
-          <div class="learning-kicker">🧪 مهمة سريعة قبل قراءة القانون</div>
-          <div id="learning-challenge">—</div>
+    <!-- CLEAN_LAB_V1: one quiet top bar, one big bench, one side panel with tabs -->
+    <div id="lab-topbar">
+      <a id="sim-back-link" href="#/" class="lab-back" title="العودة إلى كل التجارب">→ كل التجارب</a>
+      <div class="lab-titlebox">
+        <span id="sim-icon" class="lab-icon"></span>
+        <div class="min-w-0">
+          <h1 id="sim-title"></h1>
+          <div class="lab-subline"><span id="sim-category" class="lab-cat"></span><span id="sim-desc" class="lab-desc"></span></div>
         </div>
       </div>
-      <div id="learning-path" class="learning-path"></div>
+      <div class="lab-actions">
+        <button id="btn-play" class="lab-act primary" title="إيقاف / تشغيل">⏸ إيقاف</button>
+        <button id="btn-reset" class="lab-act" title="إعادة التجربة من البداية">↺ إعادة</button>
+        <button id="btn-guide" class="lab-act" title="خطوات التجربة">📘 الخطوات</button>
+        <button id="btn-professor" class="lab-act" title="إخفاء اللوحة الجانبية وتكبير المختبر للعرض على السبورة">👨‍🏫 وضع الأستاذ</button>
+        <button id="btn-report" class="lab-act" title="تقرير مختبر قابل للطباعة">📄 تقرير</button>
+        <button id="btn-fullscreen" class="lab-act" title="ملء الشاشة">⛶ ملء الشاشة</button>
+      </div>
     </div>
-    <div id="lab-grid" class="grid lg:grid-cols-[1fr_340px] gap-5">
+    <div id="lab-legacy" hidden>
+      <div id="experiment-learning-shell"><div id="learning-goal"></div><div id="learning-challenge"></div><div id="learning-path"></div></div>
+      <div id="mobile-live-summary"><div id="mobile-readouts-summary"></div><div id="mobile-note-summary"></div></div>
+      <div id="pedagogy-tools"></div>
+      <div id="cause-effect-box"></div>
+    </div>
+    <div id="lab-grid">
       <div id="sim-stage-wrap">
-        <div id="sim-stage-card" class="glass rounded-2xl p-3">
-          <div id="sim-canvas-wrap" class="relative rounded-xl overflow-hidden" style="aspect-ratio:16/10;background:#0a0e1a">
+        <div id="sim-stage-card">
+          <div id="sim-canvas-wrap">
             <canvas id="sim-canvas"></canvas>
-            <div id="cinematic-hud" aria-hidden="true">
-              <div class="cin-scan"></div>
-              <div class="cin-frame-corner tl"></div><div class="cin-frame-corner tr"></div>
-              <div class="cin-frame-corner bl"></div><div class="cin-frame-corner br"></div>
-              <div class="cin-hud-top">
-                <div class="cin-live-badge"><span class="cin-live-dot"></span><span id="cinematic-mode-label">LIVE PHYSICS LAB</span></div>
-                <div id="cinematic-scene-label" class="cin-scene-label">—</div>
-              </div>
-              <div id="cinematic-hint"></div>
-              <div class="cin-hud-bottom">
-                <div id="cinematic-readouts" class="cin-readout-strip"></div>
-                <div id="cinematic-controls" class="cin-control-strip"></div>
-              </div>
+            <div id="cinematic-hud" aria-hidden="true" hidden>
+              <span id="cinematic-mode-label"></span><span id="cinematic-scene-label"></span>
+              <div id="cinematic-hint"></div><div id="cinematic-readouts"></div><div id="cinematic-controls"></div>
             </div>
           </div>
         </div>
-        <div id="mobile-live-summary" aria-live="polite">
-          <div id="mobile-readouts-summary" class="mobile-summary-readouts">
-            <div class="mobile-summary-chip"><span class="m-l">القياسات</span><span class="m-v">—</span></div>
-          </div>
-          <div id="mobile-note-summary">💡 حرّك المتغيرات؛ ستظهر النتيجة والتفسير هنا مباشرة.</div>
-        </div>
+      </div>
+      <aside id="sim-side">
         <div id="mobile-panel-tabs" role="tablist" aria-label="لوحات التجربة">
-          <button type="button" class="mobile-panel-btn active" data-panel-target="controls" role="tab">🎛️ تحكم</button>
-          <button type="button" class="mobile-panel-btn" data-panel-target="results" role="tab">📊 نتائج</button>
-          <button type="button" class="mobile-panel-btn" data-panel-target="guide" role="tab">🧭 ماذا يحدث؟</button>
-          <button type="button" class="mobile-panel-btn" data-panel-target="explain" role="tab">📐 شرح</button>
-          <button type="button" class="mobile-panel-btn" data-panel-target="quiz" role="tab">🧠 اختبار</button>
-          <button type="button" class="mobile-panel-btn" data-panel-target="resources" role="tab">🎓 مصادر</button>
+          <button type="button" class="mobile-panel-btn active" data-panel-target="controls" role="tab">التحكم</button>
+          <button type="button" class="mobile-panel-btn" data-panel-target="results" role="tab">القياسات</button>
+          <button type="button" class="mobile-panel-btn" data-panel-target="explain" role="tab">الشرح</button>
+          <button type="button" class="mobile-panel-btn" data-panel-target="quiz" role="tab">اختبار</button>
+          <button type="button" class="mobile-panel-btn" data-panel-target="resources" role="tab">مصادر</button>
         </div>
-      </div>
-      <div id="mobile-panel-dock" aria-live="polite"></div>
-      <div id="sim-side" class="space-y-4">
-        <div class="glass rounded-2xl p-5" data-mobile-panel="controls">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-sm text-slate-300">🎛️ المتغيرات</h3>
-            <span class="text-[10px] text-slate-500">اسحب وراقب</span>
+        <div id="mobile-panel-dock" aria-live="polite">
+          <div class="lab-card lab-step-card" data-mobile-panel="controls">
+            <div class="lab-card-title">🧭 الخطوة الحالية</div>
+            <div id="hint-box"></div>
           </div>
-          <div class="mb-3">
-            <div class="text-[10px] font-black text-cyan mb-2">🧰 ماذا تمثل أدوات التحكم؟</div>
-            <div id="pedagogy-tools"></div>
+          <div class="lab-card" data-mobile-panel="controls">
+            <div id="controls"></div>
           </div>
-          <div id="controls" class="space-y-4"></div>
-        </div>
-        <div class="glass rounded-2xl p-5 glow-cyan" data-mobile-panel="guide">
-          <div class="flex items-center gap-2 mb-3">
-            <div class="text-xl pulse-gold">🧭</div>
-            <h3 class="font-bold text-sm text-cyan">ماذا يحدث الآن؟</h3>
-          </div>
-          <div id="hint-box" class="space-y-2"></div>
-          <div id="cause-effect-box">
-            <div class="effect-title">🔎 أثر التغيير</div>
-            <div class="effect-main">غيّر متغيرًا واحدًا فقط، وسأوضح لك ماذا تغير في النتائج.</div>
-            <div class="effect-reason">الهدف: ربط ما تفعله بيدك بما يحدث فيزيائيًا، بدل مشاهدة الحركة فقط.</div>
-          </div>
-        </div>
-        <div class="glass rounded-2xl p-5" data-mobile-panel="results">
-          <h3 class="font-bold mb-4 text-sm text-slate-300">📊 النتائج الآن</h3>
-          <div id="readouts" class="space-y-2 text-sm"></div>
-          <div id="measurement-lab">
-            <div class="measurement-head">
-              <div class="measurement-title">📝 سجل القراءات — اجمع البيانات ثم ارسمها</div>
-              <div id="measurement-count" class="text-[9px] text-slate-500">0 نقطة</div>
+          <div class="lab-card" data-mobile-panel="results">
+            <div class="lab-card-title">📊 القياسات الآن</div>
+            <div id="readouts"></div>
+            <div id="measurement-lab">
+              <div class="measurement-head">
+                <div class="measurement-title">📝 سجل القراءات</div>
+                <div id="measurement-count" class="text-[10px] text-slate-500">0 نقطة</div>
+              </div>
+              <div id="measurement-task"></div>
+              <div class="measurement-grid">
+                <select id="measurement-x" title="المتغير الذي ستغيره"></select>
+                <select id="measurement-y" title="الكمية التي ستقيسها"></select>
+              </div>
+              <div class="measurement-actions">
+                <button id="measurement-record" type="button">📍 سجّل قراءة</button>
+                <button id="measurement-fit" type="button">📈 اعرض الرسم</button>
+                <button id="measurement-copy" type="button">📋 نسخ</button>
+                <button id="measurement-csv" type="button">⬇ CSV</button>
+                <button id="measurement-clear" type="button">🗑 مسح</button>
+              </div>
+              <div id="measurement-chart-wrap"><canvas id="measurement-chart" width="320" height="145"></canvas></div>
+              <div id="measurement-table"></div>
+              <div id="measurement-note" class="measurement-note">سجّل القراءات في الجدول، ثم ارسم العلاقة بنفسك قبل فتح الرسم للتحقق.</div>
             </div>
-            <div id="measurement-task"></div>
-            <div class="measurement-grid">
-              <select id="measurement-x" title="المتغير الذي ستغيره"></select>
-              <select id="measurement-y" title="الكمية التي ستقيسها"></select>
+          </div>
+          <div class="lab-card" data-mobile-panel="explain">
+            <div class="lab-card-title">📐 القانون</div>
+            <div id="equations"></div>
+          </div>
+          <div class="lab-card" data-mobile-panel="explain">
+            <div class="lab-card-title">📖 لماذا تحدث هذه النتيجة؟</div>
+            <div id="theory" class="text-sm text-slate-300 leading-relaxed"></div>
+          </div>
+          <div id="quiz-panel" class="lab-card" data-mobile-panel="quiz">
+            <div class="quiz-head">
+              <div class="quiz-head-title">🧠 اختبر فهمك</div>
+              <div class="quiz-stats">
+                <span class="quiz-stat">السؤال <b id="quiz-pos">—</b></span>
+                <span class="quiz-stat">الدرجة <b id="quiz-score">0</b></span>
+                <span class="quiz-stat">الأفضل <b id="quiz-best">—</b></span>
+              </div>
             </div>
-            <div class="measurement-actions">
-              <button id="measurement-record" type="button">📍 سجّل قراءة</button>
-              <button id="measurement-fit" type="button">📈 اعرض الرسم للتحقق</button>
-              <button id="measurement-copy" type="button">📋 نسخ الجدول</button>
-              <button id="measurement-csv" type="button">⬇ CSV</button>
-              <button id="measurement-clear" type="button">🗑 مسح</button>
-            </div>
-            <div id="measurement-chart-wrap"><canvas id="measurement-chart" width="320" height="145"></canvas></div>
-            <div id="measurement-table"></div>
-            <div id="measurement-note" class="measurement-note">سجّل القراءات أولًا في الجدول، ثم ارسم العلاقة بنفسك. لا يظهر الرسم تلقائيًا؛ استخدم «اعرض الرسم للتحقق» بعد إنهاء رسمك.</div>
+            <div class="quiz-progress"><span id="quiz-progress-bar"></span></div>
+            <div id="quiz-box" class="quiz-empty">يتم إعداد أسئلة التجربة…</div>
+          </div>
+          <div id="resources-panel" class="lab-card" data-mobile-panel="resources">
+            <div class="lab-card-title">🎓 مصادر موثوقة</div>
+            <div id="resources-box" class="resource-empty">يتم تحميل المصادر الخاصة بهذه التجربة…</div>
+            <div class="resource-disclaimer">الروابط الخارجية مستقلة عن المنصة وقد تتغير بمرور الوقت.</div>
           </div>
         </div>
-      </div>
-    <div id="explain-grid" class="grid lg:grid-cols-2 gap-5 mt-5">
-      <div class="glass rounded-2xl p-5" data-mobile-panel="explain">
-        <h3 class="font-bold mb-4 text-sm text-slate-300">📐 القانون المستخدم</h3>
-        <div id="equations" class="space-y-3"></div>
-      </div>
-      <div class="glass rounded-2xl p-5" data-mobile-panel="explain">
-        <h3 class="font-bold mb-4 text-sm text-slate-300">📖 لماذا تحدث هذه النتيجة؟</h3>
-        <div id="theory" class="text-sm text-slate-300 leading-relaxed"></div>
-      </div>
-    </div>
-    <div id="quiz-panel" class="glass rounded-2xl p-5 mt-5" data-mobile-panel="quiz">
-      <div class="quiz-head">
-        <div>
-          <div class="quiz-head-title">🧠 اختبار اختيار من متعدد لهذه التجربة</div>
-          <div class="quiz-head-sub">15 سؤالًا في كل جولة، مع تفسير فوري للإجابة الصحيحة والخاطئة. اضغط «اختبار جديد» للحصول على صياغات وقيم أخرى.</div>
-        </div>
-        <div class="quiz-stats">
-          <span class="quiz-stat">السؤال <b id="quiz-pos">—</b></span>
-          <span class="quiz-stat">الدرجة <b id="quiz-score">0</b></span>
-          <span class="quiz-stat">أفضل نتيجة <b id="quiz-best">—</b></span>
-        </div>
-      </div>
-      <div class="quiz-progress"><span id="quiz-progress-bar"></span></div>
-      <div id="quiz-box" class="quiz-empty">يتم إعداد أسئلة التجربة…</div>
-    </div>
-    </div>
-    <div id="resources-panel" class="glass rounded-2xl p-5 mt-5" data-mobile-panel="resources">
-      <div class="quiz-head">
-        <div>
-          <div class="quiz-head-title">🎓 مصادر موثوقة للتجربة</div>
-          <div class="quiz-head-sub">فيديوهات عملية، مراجع جامعية وملفات PDF تم اختيارها يدويًا. تفتح الروابط في صفحة جديدة.</div>
-        </div>
-      </div>
-      <div id="resources-box" class="resource-empty">يتم تحميل المصادر الخاصة بهذه التجربة…</div>
-      <div class="resource-disclaimer">ملاحظة: الروابط الخارجية مستقلة عن المنصة وقد تغيّر الجهة الناشرة عنوانها أو توفرها بمرور الوقت.</div>
-    </div>
-    <div class="social-follow-card mt-6">
-      <div class="social-follow-copy">
-        <div class="social-follow-title">✨ أعجبتك التجربة؟ تابع الإضافات الجديدة</div>
-        <div class="social-follow-sub">تجارب ومختبرات تفاعلية جديدة تُضاف باستمرار.</div>
-      </div>
-      <div class="social-follow-actions">
-        <a class="social-btn instagram" href="https://www.instagram.com/musa.rayany/" target="_blank" rel="noopener noreferrer"><span class="social-ico">◎</span><span>Instagram</span></a>
-        <a class="social-btn facebook" href="https://www.facebook.com/share/19ys9weUiF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><span class="social-ico">f</span><span>Facebook</span></a>
-      </div>
-    </div>
-    <div class="credit-bar mt-8">
-      مختبر الفيزياء التفاعلي · كلية التربية / قسم الفيزياء · فكرة وإعداد وتصميم وتنفيذ: م.د موسى محمد مهدي
+      </aside>
     </div>
   </section>
 </main>
@@ -1107,6 +1145,7 @@ function arrow(ctx, x1, y1, x2, y2, color='#22d3ee', width=2, headSize=9) {
   ctx.closePath(); ctx.fill();
 }
 function drawGrid(ctx, W, H, color='rgba(148,163,184,0.08)', step=40) {
+  if (typeof LabScene!=='undefined' && LabScene.on) return;
   ctx.strokeStyle = color; ctx.lineWidth = 1;
   for (let x=0; x<W; x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
   for (let y=0; y<H; y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
@@ -1141,6 +1180,70 @@ function wl2rgb(wl) {
   else if (wl>700 && wl<=780) f=0.3+0.7*(780-wl)/80;
   return `rgb(${Math.round(R*255*f)},${Math.round(G*255*f)},${Math.round(B*255*f)})`;
 }
+/* LAB_SCENE_V1 — one realistic bench backdrop shared by every experiment (blueprint board, soft top light).
+   While an experiment draws, a full-canvas dark fill would hide the board, so it is skipped. */
+const LabScene={
+  on:false,w:0,h:0,_cache:null,_key:'',
+  backdrop(c,w,h){
+    const dpr=Math.min(window.devicePixelRatio||1,2),key=w+'x'+h+'@'+dpr;
+    if(this._key!==key){
+      const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+      const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+      const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#1b2c4d');bg.addColorStop(.6,'#152442');bg.addColorStop(1,'#0f1a33');
+      g.fillStyle=bg;g.fillRect(0,0,w,h);
+      const step=Math.max(18,Math.min(26,w/48));
+      g.lineWidth=1;g.strokeStyle='rgba(140,175,235,.07)';g.beginPath();
+      for(let x=.5;x<w;x+=step){g.moveTo(x,0);g.lineTo(x,h);}for(let y=.5;y<h;y+=step){g.moveTo(0,y);g.lineTo(w,y);}g.stroke();
+      g.strokeStyle='rgba(140,175,235,.13)';g.beginPath();
+      for(let x=.5;x<w;x+=step*5){g.moveTo(x,0);g.lineTo(x,h);}for(let y=.5;y<h;y+=step*5){g.moveTo(0,y);g.lineTo(w,y);}g.stroke();
+      const sp=g.createRadialGradient(w*.5,-h*.1,10,w*.5,-h*.1,Math.max(w,h)*.95);
+      sp.addColorStop(0,'rgba(255,255,255,.10)');sp.addColorStop(.5,'rgba(255,255,255,.03)');sp.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=sp;g.fillRect(0,0,w,h);
+      const vg=g.createRadialGradient(w*.5,h*.5,Math.min(w,h)*.35,w*.5,h*.5,Math.max(w,h)*.78);
+      vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=vg;g.fillRect(0,0,w,h);
+      this._cache=cv;this._key=key;
+    }
+    c.drawImage(this._cache,0,0,w,h);
+  },
+  /* pegboard panel like a real optics/mechanics board */
+  board(c,x,y,w,h){
+    c.save();
+    const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#2a3242');g.addColorStop(1,'#1d2431');
+    c.fillStyle=g;c.fillRect(x,y,w,h);
+    c.fillStyle='rgba(8,11,18,.85)';
+    for(let yy=y+14;yy<y+h-6;yy+=24)for(let xx=x+14;xx<x+w-6;xx+=24){c.beginPath();c.arc(xx,yy,2.1,0,6.283);c.fill();}
+    c.fillStyle='rgba(255,255,255,.07)';
+    for(let yy=y+15.5;yy<y+h-6;yy+=24)for(let xx=x+14;xx<x+w-6;xx+=24){c.fillRect(xx-1.5,yy+1,3,1);}
+    c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1);
+    c.restore();
+  },
+  _dark(style){
+    if(typeof style!=='string')return false;
+    let r,g,b,a=1,m;
+    if((m=style.match(/^#([0-9a-f]{6})$/i))){const n=parseInt(m[1],16);r=n>>16;g=(n>>8)&255;b=n&255;}
+    else if((m=style.match(/^#([0-9a-f]{3})$/i))){r=parseInt(m[1][0],16)*17;g=parseInt(m[1][1],16)*17;b=parseInt(m[1][2],16)*17;}
+    else if((m=style.replace(/\s+/g,'').match(/^rgba?\((\d+),(\d+),(\d+)(?:,([\d.]+))?\)$/i))){r=+m[1];g=+m[2];b=+m[3];a=m[4]==null?1:+m[4];}
+    else return false;
+    return a>=.85&&Math.max(r,g,b)<=58;
+  },
+  begin(c,w,h,on){
+    this.on=!!on;this.w=w;this.h=h;
+    if(!c||c.__labSceneHooked)return;
+    const raw=c.fillRect;
+    c.fillRect=function(x,y,rw,rh){
+      if(LabScene.on&&x<=1&&y<=1&&x+rw>=LabScene.w-1&&y+rh>=LabScene.h-1&&this.globalAlpha>.85&&LabScene._dark(this.fillStyle))return;
+      return raw.call(this,x,y,rw,rh);
+    };
+    const rawText=c.fillText;
+    c.fillText=function(t){
+      if(LabScene.on&&!LabScene.sawSteps&&typeof t==='string'&&t.indexOf('الخطوة')===0)LabScene.sawSteps=true;
+      return rawText.apply(this,arguments);
+    };
+    c.__labSceneHooked=true;
+  },
+  sawSteps:false,
+  end(){this.on=false;}
+};
 /* LABKIT_V1 — shared helpers for hands-on bench experiments (direct manipulation + guided steps) */
 const LabKit={
   /* canvas text that keeps numbers and units in reading order: Latin-only strings are drawn left-to-right */
@@ -1158,11 +1261,16 @@ const LabKit={
     this.rr(ctx,x-w/2,y-h/2,w,h,4);ctx.fill();ctx.stroke();this.text(ctx,text,x,y,color,'center',size,true);return w;
   },
   button(ctx,r,text,on,accent='#22d3ee'){
-    ctx.fillStyle=on?'rgba(34,211,238,.16)':'rgba(15,23,42,.92)';ctx.strokeStyle=on?accent:'#475569';ctx.lineWidth=on?2:1.2;
-    this.rr(ctx,r.x,r.y,r.w,r.h,8);ctx.fill();ctx.stroke();
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=on?4:7;ctx.shadowOffsetY=on?1:3;
+    const kg=ctx.createLinearGradient(0,r.y,0,r.y+r.h);
+    if(on){kg.addColorStop(0,'rgba(34,211,238,.28)');kg.addColorStop(1,'rgba(14,40,56,.95)');}else{kg.addColorStop(0,'#2a3550');kg.addColorStop(1,'#141c2f');}
+    ctx.fillStyle=kg;this.rr(ctx,r.x,r.y,r.w,r.h,8);ctx.fill();ctx.restore();
+    ctx.strokeStyle=on?accent:'#56657f';ctx.lineWidth=on?2:1.2;this.rr(ctx,r.x,r.y,r.w,r.h,8);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(r.x+8,r.y+1.5);ctx.lineTo(r.x+r.w-8,r.y+1.5);ctx.stroke();
     this.text(ctx,text,r.x+r.w/2,r.y+r.h/2,on?accent:'#e2e8f0','center',Math.max(9,Math.min(12,r.h*.38)),true);
   },
   bg(ctx,W,H,top,bottom){
+    if(LabScene.on){LabScene.board(ctx,0,top,W,Math.max(0,bottom-top));return;}
     ctx.fillStyle='#0b1120';ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(148,163,184,.14)';
     for(let x=14;x<W;x+=22)for(let y=top;y<bottom;y+=22)ctx.fillRect(x,y,2,2);
   },
@@ -1214,9 +1322,15 @@ const LabKit={
   /* laser body whose beam leaves along angle ang (radians, canvas coords) from point (x,y) */
   laser(ctx,x,y,ang,on,col,len=56,active=false){
     ctx.save();ctx.translate(x,y);ctx.rotate(ang);
-    ctx.fillStyle='#cbd5e1';this.rr(ctx,-len,-11,len,22,6);ctx.fill();
-    ctx.fillStyle='#64748b';ctx.fillRect(-6,-5,8,10);
-    ctx.fillStyle=on?col:'#475569';ctx.beginPath();ctx.arc(-len+11,0,4.5,0,Math.PI*2);ctx.fill();
+    const bd=ctx.createLinearGradient(0,-11,0,11);bd.addColorStop(0,'#f1f5f9');bd.addColorStop(.45,'#cbd5e1');bd.addColorStop(1,'#7c8a9e');
+    ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+    ctx.fillStyle=bd;this.rr(ctx,-len,-11,len,22,6);ctx.fill();ctx.shadowColor='transparent';
+    ctx.strokeStyle='rgba(15,23,42,.55)';ctx.lineWidth=1;this.rr(ctx,-len,-11,len,22,6);ctx.stroke();
+    ctx.fillStyle='#334155';ctx.fillRect(-len*.55,-11,2,22);
+    const nz=ctx.createLinearGradient(0,-6,0,6);nz.addColorStop(0,'#94a3b8');nz.addColorStop(1,'#334155');
+    ctx.fillStyle=nz;ctx.fillRect(-6,-6,8,12);
+    if(len>=48){ctx.fillStyle='#0f172a';ctx.font='800 7px Cairo, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('LASER',-len*.3,0);}
+    ctx.fillStyle=on?col:'#475569';if(on){ctx.shadowColor=col;ctx.shadowBlur=8;}ctx.beginPath();ctx.arc(-len+11,0,4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
     if(active||!on){ctx.strokeStyle='#22d3ee';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);this.rr(ctx,-len-5,-16,len+10,32,8);ctx.stroke();ctx.setLineDash([]);}
     ctx.restore();
   },
@@ -10228,7 +10342,7 @@ function setProfessorMode(on){
   const view=document.getElementById('view-sim');
   const btn=document.getElementById('btn-professor');
   if(view)view.classList.toggle('professor-mode',professorMode);
-  if(btn){btn.classList.toggle('active',professorMode);btn.textContent=professorMode?'↩ العودة لوضع الطالب':'👨‍🏫 وضع الأستاذ';}
+  if(btn){btn.classList.toggle('active',professorMode);btn.textContent=professorMode?'↩ إظهار اللوحة':'👨‍🏫 وضع الأستاذ';}
   requestAnimationFrame(()=>{if(currentSim)fitCanvas();});
 }
 window.runFullLabAudit=function(){
@@ -11073,32 +11187,15 @@ function ensureCinematicSimWrapped(key){
     if(stage3Physical){
       S3PHYS.background(c,w,h,sim);
     }else{
-      c.save();
-      const bg=c.createRadialGradient(w*.54,h*.43,20,w*.54,h*.43,Math.max(w,h)*.75);
-      bg.addColorStop(0,cinematicHexAlpha(accent,.075));
-      bg.addColorStop(.56,'rgba(6,12,24,.025)');
-      bg.addColorStop(1,'rgba(2,6,15,.22)');
-      c.fillStyle=bg;c.fillRect(0,0,w,h);
-      c.restore();
-      try{drawCategoryVitalityLayer(key,c,w,h,state,sim);}catch(e){}
+      LabScene.backdrop(c,w,h);
     }
     const sceneCtx=makeMobileCompactCanvasContext(c,w,h);
-    originalDraw.call(sim,sceneCtx,w,h,state);
+    LabScene.begin(c,w,h,!stage3Physical);
+    try{originalDraw.call(sim,sceneCtx,w,h,state);}finally{LabScene.end(c);}
     try{drawSpecialVisualBinding(key,c,w,h,state,sim);}catch(e){}
     if(stage3Physical){
       try{S3PHYS.decorate(c,w,h,key,sim,state);}catch(e){}
-    }else{
-      try{drawInteractiveProbeLayer(c,w,h,state,sim);}catch(e){}
     }
-
-    c.save();
-    const vig=c.createRadialGradient(w*.5,h*.47,Math.min(w,h)*.20,w*.5,h*.47,Math.max(w,h)*.70);
-    vig.addColorStop(.48,'rgba(0,0,0,0)');
-    vig.addColorStop(1,'rgba(0,0,0,.24)');
-    c.fillStyle=vig;c.fillRect(0,0,w,h);
-    c.strokeStyle=cinematicHexAlpha(accent,.20);c.lineWidth=1;
-    c.strokeRect(5.5,5.5,w-11,h-11);
-    c.restore();
   };
   sim.__cinematicWrapped=true;
 }
@@ -11207,6 +11304,10 @@ function openSim(key){
   currentSim.reset(currentState);
   LabWorkbench.init(currentSim,currentState);
   document.getElementById('sim-title').textContent=currentSim.title;
+  LabScene.sawSteps=false;
+  document.getElementById('view-sim').classList.toggle('bench-steps',!!(currentSim._steps&&currentSim._steps.length));
+  const ic=document.getElementById('sim-icon');if(ic)ic.textContent=currentSim.icon||'🧪';
+  document.title=currentSim.title+' — مختبر الفيزياء التفاعلي';
   document.getElementById('sim-category').textContent=currentSim.category;
   document.getElementById('sim-desc').textContent=currentSim.desc;
   const back=document.getElementById('sim-back-link');
@@ -11229,12 +11330,12 @@ function openSim(key){
   lastTime=performance.now();
   requestAnimationFrame(()=>{
     fitCanvas();
-    showWelcome(currentSim);
     updateHintBox();
+    requestAnimationFrame(fitCanvas);
   });
 }
 
-function closeSim(){document.body.classList.remove('lab-cinematic-active');delete document.body.dataset.activeSim;currentSim=null;currentSimKey=null;currentState=null;}
+function closeSim(){document.title='مختبر الفيزياء التفاعلي — كلية التربية / قسم الفيزياء';document.body.classList.remove('lab-cinematic-active');delete document.body.dataset.activeSim;currentSim=null;currentSimKey=null;currentState=null;}
 
 function showWelcome(sim){
   if(!sim.welcome)return;
@@ -11244,7 +11345,7 @@ function showWelcome(sim){
       <div class="overlay-inner">
         <div class="text-3xl mb-2 text-center">${sim.icon}</div>
         <h2 class="text-2xl font-black text-center mb-2">${sim.welcome.title}</h2>
-        <p class="text-center text-slate-400 text-sm mb-4">اقرأ الخطوات بسرعة ثم ابدأ التجربة</p>
+        <p class="text-center text-slate-400 text-sm mb-4">خطوات التجربة</p>
         ${sim.objective?'<div class="mb-3 rounded-xl border border-cyan/25 bg-cyan/5 p-3 text-xs leading-relaxed"><b class="text-cyan">🎯 الهدف التجريبي:</b> '+sim.objective+'</div>':''}
         ${sim.apparatus&&sim.apparatus.length?'<div class="mb-4 rounded-xl border border-edge bg-ink/50 p-3 text-xs leading-relaxed"><b class="text-gold">🧰 الأجهزة والمكونات:</b> '+sim.apparatus.join(' · ')+'</div>':''}
         ${sim.welcome.steps.map((st,i)=>`
@@ -11253,14 +11354,14 @@ function showWelcome(sim){
             <div class="text-slate-300">${st}</div>
           </div>
         `).join('')}
-        <button id="start-sim" class="btn w-full mt-4 py-3 rounded-xl bg-gold text-ink font-bold glow-gold">فهمت، ابدأ التجربة 🚀</button>
+        <button id="start-sim" class="btn w-full mt-4 py-3 rounded-xl bg-gold text-ink font-bold glow-gold">رجوع إلى المختبر</button>
       </div>
     </div>
   `;
   document.getElementById('start-sim').addEventListener('click',()=>{
     overlay.innerHTML='';
-    toast('💡 على الهاتف تبقى المحاكاة والنتائج المختصرة أمامك، واستخدم الأزرار أسفلها للتنقل بين التحكم والشرح.','learn',4200);
   });
+  overlay.querySelector('.overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)overlay.innerHTML='';});
 }
 
 function renderControls(){
@@ -11644,6 +11745,7 @@ function renderQuizSummary(){
 }
 
 function updateHintBox(){
+  if(LabScene.sawSteps){const v=document.getElementById('view-sim');if(v&&!v.classList.contains('bench-steps'))v.classList.add('bench-steps');}
   if(!currentSim||!currentSim.hints)return;
   const box=document.getElementById('hint-box');
   try{
@@ -11662,9 +11764,27 @@ function updateHintBox(){
   }catch(e){console.error(e);}
 }
 
+/* Size the bench to the free space: as large as possible, with a sensible landscape shape on big screens. */
+function sizeLabStage(){
+  const wrap=document.getElementById('sim-canvas-wrap'),host=document.getElementById('sim-stage-wrap');
+  if(!wrap||!host)return;
+  if(document.fullscreenElement||document.webkitFullscreenElement){wrap.style.removeProperty('--lab-w');wrap.style.removeProperty('--lab-h');return;}
+  const cs=getComputedStyle(host);
+  const aw=host.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+  const ah=host.clientHeight-parseFloat(cs.paddingTop||0)-parseFloat(cs.paddingBottom||0);
+  if(aw<=0||ah<=0)return;
+  let w=aw,h=ah;
+  if(window.innerWidth>=900){const r=w/h;if(r>1.9)w=h*1.9;else if(r<1.3)h=w/1.3;}
+  wrap.style.setProperty('--lab-w',Math.floor(w)+'px');wrap.style.setProperty('--lab-h',Math.floor(h)+'px');
+}
+if(typeof ResizeObserver!=='undefined'){
+  let rq=0;
+  new ResizeObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{if(currentSim)fitCanvas();});}).observe(document.getElementById('sim-stage-wrap'));
+}
 function fitCanvas(){
   canvasEl=document.getElementById('sim-canvas');
   if(!canvasEl)return;
+  sizeLabStage();
   const rect=canvasEl.getBoundingClientRect();
   const cssW=Math.max(1,rect.width||canvasEl.clientWidth||320);
   const cssH=Math.max(1,rect.height||canvasEl.clientHeight||320);
@@ -11760,7 +11880,6 @@ function loop(now){
   if(ctx){
     ctx.clearRect(0,0,W,H);
     guardedLabCall('draw',()=>currentSim.draw(ctx,W,H,currentState));
-    if(!S3PHYS.is(currentSimKey))guardedLabCall('workbench',()=>LabWorkbench.draw(ctx,W,H,currentSim,currentState));
     updateReadouts();
   }
   if(now-lastHintUpdate>500){
@@ -11798,7 +11917,6 @@ function updateReadouts(){
 document.getElementById('btn-play').addEventListener('click',()=>{
   running=!running;
   document.getElementById('btn-play').textContent=running?'⏸ إيقاف':'▶ تشغيل';
-  toast(running?'▶ تم استئناف المحاكاة!':'⏸ تم إيقاف المحاكاة مؤقتًا.','learn',2200);
 });
 
 document.getElementById('btn-reset').addEventListener('click',()=>{
@@ -11825,7 +11943,7 @@ document.getElementById('btn-fullscreen').addEventListener('click',async()=>{
 function syncLabFullscreen(){
  const active=!!(document.fullscreenElement||document.webkitFullscreenElement);
  const b=document.getElementById('btn-fullscreen');
- if(b)b.textContent=active?'⤢ خروج من ملء الشاشة':'⛶ ملء الشاشة';
+ if(b)b.textContent=active?'⤢ خروج':'⛶ ملء الشاشة';
  setTimeout(()=>{if(currentSim)fitCanvas();},80);
 }
 document.addEventListener('fullscreenchange',syncLabFullscreen);
@@ -11873,7 +11991,7 @@ document.getElementById('btn-report')&&document.getElementById('btn-report').add
 document.getElementById('btn-professor').addEventListener('click',()=>{
   if(!currentSim)return;
   setProfessorMode(!professorMode);
-  toast(professorMode?'👨‍🏫 وضع الأستاذ: تم تكبير ساحة التجربة وإخفاء اللوحات المساعدة.':'🎓 عدت إلى وضع الطالب الكامل.','learn',2600);
+
 });
 
 document.getElementById('search-box').addEventListener('input',(e)=>{
@@ -11883,6 +12001,9 @@ document.getElementById('search-box').addEventListener('input',(e)=>{
 
 
 window.addEventListener('load',()=>{
+  renderFilterTabs();
+  let seen=false;try{seen=localStorage.getItem('pil_welcome_seen')==='1';localStorage.setItem('pil_welcome_seen','1');}catch(e){}
+  if(seen)return;
   const overlay=document.getElementById('overlay');
   overlay.innerHTML=`
     <div class="overlay">
